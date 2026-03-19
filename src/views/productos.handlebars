@@ -1,0 +1,22 @@
+<h1>Listado de productos:</h1>
+
+{{#each pagination.docs}}
+<h3>ID: {{this._id}}</h3>
+<h3>Nombre: {{this.title}}</h3>
+<img src="{{this.img}}" alt="foto-producto" width="200px" height="200px">
+<hr>
+{{/each}}
+
+<h3>Agregar un producto:</h3>
+<form action="/productos" method="post" enctype="multipart/form-data">
+    <p>Ingrese el ID del producto:</p><input type="text" name="id">
+    <p>Ingrese el nombre del producto:</p><input type="text" name="title">
+    <p>Ingrese la imagen del producto:</p><input type="text" name="img">
+    <button>Enviar</button>
+</form>
+
+<a href="/vistas?page={{pagination.prevPage}}">Anterior</a>
+<a href="/vistas?page={{pagination.nextPage}}">Siguiente</a>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/productos.js"></script>
